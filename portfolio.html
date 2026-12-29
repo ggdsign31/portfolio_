@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Peggy — Portfolio</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="nav-shell">
+      <div class="nav-brand-bar">
+        <a class="nav-brand" href="index.html">Peggy</a>
+        <button class="nav-hamburger" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <nav class="nav-links-row">
+        <a href="index.html" class="nav-btn">Latest</a>
+        <a href="portfolio.html" class="nav-btn is-active">Portfolio</a>
+        <a href="info.html" class="nav-btn">Info</a>
+      </nav>
+
+      <div class="mobile-nav-panel" hidden>
+        <a href="index.html" class="mobile-nav-item">Latest</a>
+        <a href="portfolio.html" class="mobile-nav-item is-active">Portfolio</a>
+        <a href="info.html" class="mobile-nav-item">Info</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-header">
+      <h1>Portfolio</h1>
+      <p>Select a category to filter, or view all projects.</p>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" data-filter="all" class="is-active">All</button>
+      <button type="button" data-filter="movie-poster">Movie Poster</button>
+      <button type="button" data-filter="music-album-poster">Music Album Poster</button>
+      <button type="button" data-filter="event-poster-banner">Event Poster &amp; Banner</button>
+      <button type="button" data-filter="poster-design">Poster Design</button>
+      <button type="button" data-filter="music-festival-visual-design">Music Festival Visual Design</button>
+      <button type="button" data-filter="packaging-album-cover">Packaging Design / Album Cover Design</button>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+
+      <a class="project-card" data-category="movie-poster" href="projects/falling.html">
+        <div class="thumb"><img src="assets/images/falling/falling-02.jpg" width="2200" height="3111" alt="Movie Poster for FALLING" /></div>
+        <div class="meta-category">Movie Poster</div>
+        <div class="meta-title">Movie Poster for FALLING</div>
+        <div class="meta-year">2025</div>
+      </a>
+
+      <a class="project-card" data-category="music-album-poster" href="projects/pride.html">
+        <div class="thumb"><img src="assets/images/pride/pride-05.jpg" width="2200" height="3111" alt="Music Album Poster for PRIDE" /></div>
+        <div class="meta-category">Music Album Poster</div>
+        <div class="meta-title">Music Album Poster for PRIDE</div>
+        <div class="meta-year">2025</div>
+      </a>
+
+      <a class="project-card" data-category="event-poster-banner" href="projects/come-take-a-seat.html">
+        <div class="thumb"><img src="assets/images/come-take-a-seat/come-take-a-seat-01.jpg" width="2200" height="3111" alt="Event Poster &amp; Banner for COME TAKE A SEAT" /></div>
+        <div class="meta-category">Event Poster &amp; Banner</div>
+        <div class="meta-title">Event Poster &amp; Banner for COME TAKE A SEAT</div>
+        <div class="meta-year">2025</div>
+      </a>
+
+      <a class="project-card" data-category="poster-design" href="projects/year-of-snake.html">
+        <div class="thumb"><img src="assets/images/year-of-snake/year-of-snake-01.jpg" width="2200" height="3111" alt="Poster Design for THE YEAR OF SNAKE" /></div>
+        <div class="meta-category">Poster Design</div>
+        <div class="meta-title">Poster Design for THE YEAR OF SNAKE</div>
+        <div class="meta-year">2025</div>
+      </a>
+
+      <a class="project-card" data-category="music-festival-visual-design" href="projects/sunrise.html">
+        <div class="thumb"><img src="assets/images/sunrise/sunrise-03.jpg" width="2200" height="3111" alt="Music Festival Visual Design for SUNRISE" /></div>
+        <div class="meta-category">Music Festival Visual Design</div>
+        <div class="meta-title">Music Festival Visual Design for SUNRISE</div>
+        <div class="meta-year">2025</div>
+      </a>
+
+      <a class="project-card" data-category="packaging-album-cover" href="projects/vase.html">
+        <div class="thumb"><img src="assets/images/vase/vase-01.jpg" width="2200" height="3111" alt="Packaging Design / Album Cover Design for VASE" /></div>
+        <div class="meta-category">Packaging Design / Album Cover Design</div>
+        <div class="meta-title">Packaging Design / Album Cover Design for VASE</div>
+        <div class="meta-year">2025</div>
+      </a>
+
+    </div>
+  </main>
+
+  <script>
+    const filterBar = document.getElementById('filterBar');
+    const cards = document.querySelectorAll('.project-card');
+
+    filterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+
+      filterBar.querySelectorAll('button').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      const filter = btn.dataset.filter;
+      cards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  </script>
+
+  <script src="assets/nav.js" defer></script>
+</body>
+</html>
